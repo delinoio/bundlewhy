@@ -98,12 +98,12 @@ jobs:
       - name: Test formatting and hooks
         if: needs.changes.outputs.fixtures == 'true'
         run: pnpm test:tooling
-      - uses: dtolnay/rust-toolchain@v1
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         if: needs.changes.outputs.bundlewhy == 'true'
         with:
           toolchain: nightly-2026-09-28
           components: rustfmt, clippy
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
         if: needs.changes.outputs.bundlewhy == 'true'
         with:
           go-version-file: go.mod
@@ -171,7 +171,7 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
-      - uses: dtolnay/rust-toolchain@v1
+      - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8 # v1
         with:
           toolchain: nightly-2026-09-28
           targets: x86_64-pc-windows-msvc
